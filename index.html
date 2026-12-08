@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Walking Skeleton</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span>✓</span> TaskFlow
+            </div>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav>
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#tasks" class="nav-link">
+                    <span>☷</span> My Tasks
+                </a>
+                <a href="#analytics" class="nav-link">
+                    <span>▥</span> Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Walking Skeleton Project</p>
+                <small>TaskFlow v1.0</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+                <div>
+                    <h2>My Workspace</h2>
+                    <p>Manage your tasks and stay productive.</p>
+                </div>
+
+                <div class="header-actions">
+                    <button id="themeToggle" class="theme-btn">
+                        🌙
+                    </button>
+                    <span class="user-avatar">U</span>
+                </div>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+                <div class="welcome-section">
+                    <div>
+                        <h1>Welcome to TaskFlow 👋</h1>
+                        <p>Let's make today productive!</p>
+                    </div>
+                    <button class="primary-btn" id="addTaskBtn">
+                        + Add New Task
+                    </button>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">☷</div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">◷</div>
+                        <p>In Progress</p>
+                        <h2 id="progressTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <p>Completed</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">⌛</div>
+                        <p>Pending</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Add/Edit Task Form -->
+            <section id="taskFormSection" class="form-section hidden">
+                <div class="section-heading">
+                    <h2 id="formTitle">Create New Task</h2>
+                    <button id="closeFormBtn" class="close-btn">✕</button>
+                </div>
+
+                <form id="taskForm">
+
+                    <input type="hidden" id="taskId">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle"
+                            placeholder="Enter task title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription"
+                            placeholder="Enter task description"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskStatus">Status</label>
+                            <select id="taskStatus">
+                                <option value="Todo">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDate">Due Date</label>
+                        <input type="date" id="taskDate">
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" id="cancelBtn"
+                            class="secondary-btn">Cancel</button>
+                        <button type="submit" class="primary-btn">
+                            Save Task
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Task Board -->
+            <section id="tasks" class="tasks-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Organize and track your daily work.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="filter-bar">
+
+                    <input type="search" id="searchInput"
+                        placeholder="🔍 Search tasks...">
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Todo">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                </div>
+
+                <!-- Kanban Columns -->
+                <div class="kanban-board">
+
+                    <div class="kanban-column">
+                        <div class="column-heading">
+                            <h3>To Do</h3>
+                            <span id="todoCount">0</span>
+                        </div>
+                        <div id="todoList" class="task-list"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="column-heading">
+                            <h3>In Progress</h3>
+                            <span id="progressCount">0</span>
+                        </div>
+                        <div id="progressList" class="task-list"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="column-heading">
+                            <h3>Completed</h3>
+                            <span id="doneCount">0</span>
+                        </div>
+                        <div id="doneList" class="task-list"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics" class="analytics-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Task Analytics</h2>
+                        <p>Track your overall productivity.</p>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Overall Progress</h3>
+
+                    <div class="progress-info">
+                        <span>Completed Tasks</span>
+                        <strong id="completionPercent">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+
+                    <p id="analyticsMessage">
+                        Start adding tasks to track your progress.
+                    </p>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2026 TaskFlow | Walking Skeleton Project</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
